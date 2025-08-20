@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="live.css" />
+    <link rel="stylesheet" href="inventory.css" />
+    <title>InvenTrack - Inventory Management</title>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="./logo.png" alt="InvenTrack Logo" />
+            <input
+                type="search"
+                name="search"
+                id="pnl-search"
+                placeholder="Search inventory items..."
+            />
+        </div>
+        <ul class="nav-links">
+            <li><a href="live.html">Dashboard</a></li>
+            <li><a href="inventory.html" class="active">Inventory</a></li>
+            <li><a href="market-insights.html">Market Insights</a></li>
+            <li><a href="investment-portfolio.html">Investment Portfolio</a></li>
+            <li><a href="learning-center.html">Learning Center</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </header>
+
+    <main class="inventory-page">
+        <div class="inventory-header">
+            <h1>Inventory Management</h1>
+            <div class="header-actions">
+                <button class="action-btn">Add New Item</button>
+                <button class="action-btn">Generate Report</button>
+            </div>
+        </div>
+
+        <!-- Inventory Overview -->
+        <section class="inventory-overview">
+            <div class="overview-card">
+                <h3>Total Items</h3>
+                <p class="number">1,234</p>
+                <p class="trend up">+5% from last month</p>
+            </div>
+            <div class="overview-card">
+                <h3>Total Value</h3>
+                <p class="number">$456,789</p>
+                <p class="trend up">+2.3% from last month</p>
+            </div>
+            <div class="overview-card">
+                <h3>Low Stock Items</h3>
+                <p class="number">23</p>
+                <p class="trend down">-3 from last week</p>
+            </div>
+            <div class="overview-card">
+                <h3>Out of Stock</h3>
+                <p class="number">5</p>
+                <p class="trend neutral">No change</p>
+            </div>
+        </section>
+
+        <!-- Inventory Table -->
+        <section class="inventory-table-section">
+            <div class="table-header">
+                <h2>Current Inventory</h2>
+                <div class="table-filters">
+                    <select>
+                        <option>All Categories</option>
+                        <option>Electronics</option>
+                        <option>Office Supplies</option>
+                        <option>Raw Materials</option>
+                    </select>
+                    <select>
+                        <option>All Status</option>
+                        <option>In Stock</option>
+                        <option>Low Stock</option>
+                        <option>Out of Stock</option>
+                    </select>
+                </div>
+            </div>
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total Value</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>INV001</td>
+                        <td>Laptop Pro X1</td>
+                        <td>Electronics</td>
+                        <td>45</td>
+                        <td>$1,299.99</td>
+                        <td>$58,499.55</td>
+                        <td><span class="status in-stock">In Stock</span></td>
+                        <td>
+                            <button class="table-btn">Edit</button>
+                            <button class="table-btn">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>INV002</td>
+                        <td>Office Chair</td>
+                        <td>Furniture</td>
+                        <td>12</td>
+                        <td>$199.99</td>
+                        <td>$2,399.88</td>
+                        <td><span class="status low-stock">Low Stock</span></td>
+                        <td>
+                            <button class="table-btn">Edit</button>
+                            <button class="table-btn">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>INV003</td>
+                        <td>Printer Paper</td>
+                        <td>Office Supplies</td>
+                        <td>0</td>
+                        <td>$24.99</td>
+                        <td>$0.00</td>
+                        <td><span class="status out-of-stock">Out of Stock</span></td>
+                        <td>
+                            <button class="table-btn">Edit</button>
+                            <button class="table-btn">View</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Inventory Analytics -->
+        <section class="inventory-analytics">
+            <h2>Inventory Analytics</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Stock Level Distribution</h3>
+                    <div class="chart-placeholder">
+                        <!-- Placeholder for chart -->
+                        <p>Chart visualization will be displayed here</p>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>Category Distribution</h3>
+                    <div class="chart-placeholder">
+                        <!-- Placeholder for chart -->
+                        <p>Chart visualization will be displayed here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html> 

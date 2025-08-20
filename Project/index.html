@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="profile.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+    <title>Live Inventory - My Project</title>
+  </head>
+  <body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="landing-page active">
+      <nav class="landing-navbar">
+        <div class="landing-logo">
+          <h1>Live Inventory</h1>
+        </div>
+        <div class="landing-actions">
+          <button class="landing-btn secondary" onclick="showLoginModal()">
+            Login
+          </button>
+          <button class="landing-btn primary" onclick="showSignupModal()">
+            Sign Up
+          </button>
+        </div>
+      </nav>
+
+      <div class="landing-hero">
+        <div class="hero-content">
+          <h1>My Inventory Project</h1>
+          <p>
+            This is my project for learning HTML, CSS and JavaScript. I made
+            this website to track inventory items.
+          </p>
+          <div class="hero-buttons">
+            <button class="hero-btn primary" onclick="showSignupModal()">
+              Try It Out
+            </button>
+            <button class="hero-btn secondary" onclick="showDemo()">
+              See Demo
+            </button>
+          </div>
+        </div>
+        <!-- <div class="hero-image">
+                <i class="fas fa-boxes fa-8x"></i>
+            </div> -->
+      </div>
+
+      <div class="landing-features">
+        <h2>What My Website Does</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-chart-line fa-3x"></i>
+            <h3>Track Items</h3>
+            <p>You can add and remove items from your inventory</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-robot fa-3x"></i>
+            <h3>Easy to Use</h3>
+            <p>Simple buttons to add or remove stuff</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-mobile-alt fa-3x"></i>
+            <h3>Works on Phone</h3>
+            <p>You can use it on your phone too</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-analytics fa-3x"></i>
+            <h3>See Your Stuff</h3>
+            <p>Look at all the things you have</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-info">
+        <h2>About This Project</h2>
+        <p>
+          Hi! I'm a student learning web development. This is my first big
+          project where I made a website that can track inventory. I used HTML
+          for structure, CSS for making it look nice, and JavaScript to make it
+          work. It's not perfect but I'm proud of it!
+        </p>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <h4>Simple</h4>
+            <p>Easy to understand and use</p>
+          </div>
+          <div class="info-item">
+            <h4>Free</h4>
+            <p>No cost to use this website</p>
+          </div>
+          <div class="info-item">
+            <h4>Helpful</h4>
+            <p>Keeps track of your things</p>
+          </div>
+          <div class="info-item">
+            <h4>Safe</h4>
+            <p>Your data stays on your computer</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="landing-footer">
+        <p>Made by a student for learning purposes &copy; 2024</p>
+      </footer>
+    </div>
+
+    <!-- Hidden by default app by display: none -->
+    <div id="mainApp" class="main-app">
+      <nav class="navbar">
+        <div class="logo">
+          <h2>Live Inventory</h2>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#dashboard" class="active">Dashboard</a></li>
+          <li><a href="#portfolio">My Items</a></li>
+          <li><a href="#trading">Add/Remove</a></li>
+          <li><a href="#learning">Help</a></li>
+          <li><a href="#profile">Profile</a></li>
+        </ul>
+        <div class="user-actions">
+          <span class="balance">$<span id="userBalance">10,000.00</span></span>
+          <button class="login-btn" id="loginBtn">
+            <i class="fa-solid fa-user"></i> Login
+          </button>
+        </div>
+      </nav>
+
+      <main class="main-content">
+        <!-- Pnl_Dashboard -->
+        <section id="dashboard" class="dashboard-section active">
+          <div class="dashboard-header">
+            <h1>Welcome to My Inventory Website</h1>
+            <p>This is where you can see your stuff</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="market-overview">
+              <h3>What You Have</h3>
+              <div class="market-stats">
+                <div class="stat-card">
+                  <span class="stat-label">Total Items</span>
+                  <span class="stat-value" id="totalItems">1,234</span>
+                  <span class="stat-change positive">+23</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Low Stock</span>
+                  <span class="stat-value" id="lowStock">45</span>
+                  <span class="stat-change negative">-5</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Out of Stock</span>
+                  <span class="stat-value" id="outOfStock">12</span>
+                  <span class="stat-change negative">+2</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <h3>Quick Things You Can Do</h3>
+              <div class="action-buttons">
+                <button
+                  class="action-btn primary"
+                  onclick="openTradeModal('buy')"
+                >
+                  <i class="fas fa-plus"></i> Add Item
+                </button>
+                <button
+                  class="action-btn secondary"
+                  onclick="openTradeModal('sell')"
+                >
+                  <i class="fas fa-minus"></i> Remove Item
+                </button>
+                <button class="action-btn" onclick="showPortfolio()">
+                  <i class="fas fa-chart-line"></i> See All Items
+                </button>
+              </div>
+            </div>
+
+            <div class="recent-activity">
+              <h3>Recent Stuff</h3>
+              <div class="activity-list" id="recentActivity">
+                <!-- Activity items will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pnl_portfolio -->
+        <section id="portfolio" class="portfolio-section">
+          <div class="section-header">
+            <h2>My Inventory Items</h2>
+            <div class="portfolio-summary">
+              <div class="total-value">
+                <span class="label">Total Items:</span>
+                <span class="value" id="totalPortfolioValue">0</span>
+              </div>
+              <div class="total-gain">
+                <span class="label">Total Value:</span>
+                <span class="value" id="totalGainLoss">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="portfolio-holdings" id="portfolioHoldings">
+            <!-- Portfolio holdings will be populated  -->
+          </div>
+        </section>
+
+        <!-- Trading Section -->
+        <section id="trading" class="trading-section">
+          <div class="section-header">
+            <h2>Add or Remove Items</h2>
+            <div class="search-stock">
+              <input
+                type="text"
+                id="stockSearch"
+                placeholder="Type item name (like: Laptop, Chair, Phone)"
+              />
+              <button onclick="searchStock()">Search</button>
+            </div>
+          </div>
+
+          <div class="stock-results" id="stockResults">
+            <!-- Stock search results will be populated here -->
+          </div>
+        </section>
+
+        <!-- pnl_Learning -->
+        <section id="learning" class="learning-section">
+          <div class="section-header">
+            <h2>Help and Learning</h2>
+            <p>Some useful links to learn more about inventory</p>
+          </div>
+
+          <div class="learning-grid">
+            <div class="learning-card">
+              <h3>Getting Started</h3>
+              <p>Learn the basics of inventory</p>
+              <div class="learning-links">
+                <a
+                  href="https://www.investopedia.com/articles/small-business/08/inventory-management.asp"
+                  target="_blank"
+                  >Inventory Basics</a
+                >
+                <a
+                  href="https://www.shopify.com/blog/inventory-management"
+                  target="_blank"
+                  >Shopify Guide</a
+                >
+                <a
+                  href="https://www.tradegecko.com/blog/inventory-management-guide"
+                  target="_blank"
+                  >TradeGecko</a
+                >
+              </div>
+            </div>
+
+            <div class="learning-card">
+              <h3>Best Ways</h3>
+              <p>Good ways to manage inventory</p>
+              <div class="learning-links">
+                <a
+                  href="https://www.fishbowl.com/blog/inventory-management-best-practices/"
+                  target="_blank"
+                  >Best Practices</a
+                >
+                <a
+                  href="https://www.zoho.com/inventory/help/inventory-management.html"
+                  target="_blank"
+                  >Zoho Guide</a
+                >
+                <a
+                  href="https://www.lightspeed.com/blog/inventory-management/"
+                  target="_blank"
+                  >Lightspeed</a
+                >
+              </div>
+            </div>
+
+            <div class="learning-card">
+              <h3>Automation</h3>
+              <p>Make things automatic</p>
+              <div class="learning-links">
+                <a
+                  href="https://www.automation.com/en-us/articles/2019/inventory-automation"
+                  target="_blank"
+                  >Automation Guide</a
+                >
+                <a href="https://www.warehouseautomation.com/" target="_blank"
+                  >Warehouse Automation</a
+                >
+                <a
+                  href="https://www.supplychaindive.com/news/warehouse-automation-trends/"
+                  target="_blank"
+                  >Trends</a
+                >
+              </div>
+            </div>
+
+            <div class="learning-card">
+              <h3>Analytics</h3>
+              <p>Use data to improve</p>
+              <div class="learning-links">
+                <a
+                  href="https://www.tableau.com/learn/articles/inventory-analytics"
+                  target="_blank"
+                  >Analytics Guide</a
+                >
+                <a
+                  href="https://www.sas.com/en_us/insights/analytics/inventory-analytics.html"
+                  target="_blank"
+                  >SAS Analytics</a
+                >
+                <a
+                  href="https://www.ibm.com/analytics/inventory-optimization"
+                  target="_blank"
+                  >IBM Guide</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pnl-profile -->
+        <section id="profile" class="profile-section">
+          <div class="profile-breadcrumb">
+            <div class="breadcrumb-title">
+              <span class="breadcrumb">Profile</span>
+              <h1>My Account</h1>
+            </div>
+            <div class="profile-actions">
+              <button class="action-btn" onclick="saveProfile()">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-overview">
+            <div class="profile-left">
+              <div class="avatar-wrapper">
+                <img
+                  src="./images/avatar.png"
+                  alt="Profile Avatar"
+                  class="avatar"
+                />
+              </div>
+              <div class="basic-info">
+                <h2 id="userName">John Doe</h2>
+                <div class="role">Student</div>
+                <div class="contact-info">
+                  <div>
+                    <i class="fas fa-envelope"></i>
+                    <span id="userEmail">john@example.com</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-phone"></i>
+                    <span id="userPhone">+1 (555) 123-4567</span>
+                  </div>
+                </div>
+                <div class="social-icons">
+                  <a href="#"><i class="fab fa-linkedin"></i></a>
+                  <a href="#"><i class="fab fa-twitter"></i></a>
+                  <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="profile-right">
+              <div class="stat">
+                <span class="stat-label">My Money</span>
+                <span class="stat-value" id="profileBalance">$10,000.00</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Total Items</span>
+                <span class="stat-value" id="totalTrades">0</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Success Rate</span>
+                <span class="stat-value" id="successRate">0%</span>
+                <div class="activity-bar">
+                  <div class="activity-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-details-simple">
+            <div class="profile-section">
+              <h3>My Information</h3>
+              <div class="info-grid">
+                <div>
+                  <label>Full Name:</label>
+                  <input type="text" id="fullName" value="John Doe" />
+                </div>
+                <div>
+                  <label>Email:</label>
+                  <input type="email" id="email" value="john@example.com" />
+                </div>
+                <div>
+                  <label>Phone:</label>
+                  <input type="tel" id="phone" value="+1 (555) 123-4567" />
+                </div>
+                <div>
+                  <label>Location:</label>
+                  <input type="text" id="location" value="New York, NY" />
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <h3>Change Password</h3>
+              <div class="security-form">
+                <label>Current Password:</label>
+                <input
+                  type="password"
+                  id="currentPassword"
+                  placeholder="Enter current password"
+                />
+                <label>New Password:</label>
+                <input
+                  type="password"
+                  id="newPassword"
+                  placeholder="Enter new password"
+                />
+                <label>Confirm New Password:</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  placeholder="Confirm new password"
+                />
+              </div>
+              <div class="last-change">
+                Last password change: <span id="lastPasswordChange">Never</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Trading Page -->
+      <div id="tradeModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeTradeModal()">&times;</span>
+          <h2 id="tradeModalTitle">Add Item</h2>
+
+          <div class="trade-form">
+            <div class="form-group">
+              <label>Item Name:</label>
+              <input
+                type="text"
+                id="tradeSymbol"
+                placeholder="like: Laptop, Chair, Phone"
+              />
+            </div>
+            <div class="form-group">
+              <label>How Many:</label>
+              <input type="number" id="tradeQuantity" min="1" value="1" />
+            </div>
+            <div class="form-group">
+              <label>Price per Item:</label>
+              <input
+                type="number"
+                id="tradePrice"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </div>
+            <div class="form-group">
+              <label>Total Cost:</label>
+              <span id="tradeTotal">$0.00</span>
+            </div>
+
+            <div class="trade-actions">
+              <button
+                class="action-btn primary"
+                id="confirmTradeBtn"
+                onclick="confirmTrade()"
+              >
+                Do It
+              </button>
+              <button class="action-btn secondary" onclick="closeTradeModal()">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Page -->
+      <div id="paymentModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closePaymentModal()">&times;</span>
+          <h2>Payment Info</h2>
+
+          <div class="payment-form">
+            <div class="form-group">
+              <label>Card Number:</label>
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date:</label>
+                <input
+                  type="text"
+                  id="expiryDate"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                />
+              </div>
+              <div class="form-group">
+                <label>CVV:</label>
+                <input type="text" id="cvv" placeholder="123" maxlength="3" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Cardholder Name:</label>
+              <input type="text" id="cardholderName" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label>Amount:</label>
+              <span id="paymentAmount">$0.00</span>
+            </div>
+
+            <div class="payment-actions">
+              <button class="action-btn primary" onclick="processPayment()">
+                <i class="fas fa-lock"></i> Pay Now
+              </button>
+              <button
+                class="action-btn secondary"
+                onclick="closePaymentModal()"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Login to My Website</h2>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label>Email:</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Enter your email"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password:</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+            />
+          </div>
+
+          <div class="auth-actions">
+            <button class="action-btn primary" onclick="app.handleLogin()">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="action-btn secondary" onclick="closeLoginModal()">
+              Cancel
+            </button>
+          </div>
+
+          <div class="auth-links">
+            <a href="#" onclick="showSignupModal()"
+              >Don't have an account? Sign up</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeSignupModal()">&times;</span>
+    <h2>Create Your Account</h2>
+
+    <div class="auth-form">
+      <div class="form-group">
+        <label>Full Name:</label>
+        <input
+          type="text"
+          id="signupName"
+          placeholder="Enter your full name"
+        />
+      </div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input
+          type="email"
+          id="signupEmail"
+          placeholder="Enter your email"
+        />
+      </div>
+      <div class="form-group">
+        <label>Password:</label>
+        <input
+          type="password"
+          id="signupPassword"
+          placeholder="Create a password"
+        />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password:</label>
+        <input
+          type="password"
+          id="signupConfirmPassword"
+          placeholder="Confirm your password"
+        />
+      </div>
+
+      <div class="auth-actions">
+        <button class="action-btn primary" onclick="app.handleSignup()">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+        <button class="action-btn secondary" onclick="closeSignupModal()">
+          Cancel
+        </button>
+      </div>
+
+      <div class="auth-links">
+        <a href="#" onclick="showLoginModal()">
+          Already have an account? Login
+        </a>
+      </div>
+
+      <!-- Google Signup Integration -->
+      <div
+        id="g_id_onload"
+        data-client_id="YOUR_GOOGLE_CLIENT_ID"
+        data-callback="handleCredentialResponse"
+        data-auto_prompt="false"
+      ></div>
+
+      <div
+        class="g_id_signin"
+        data-type="standard"
+        data-size="large"
+        data-theme="outline"
+        data-text="signup_with"
+        data-shape="rect"
+        data-logo_alignment="left"
+      ></div>
+    </div>
+  </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="app.js"></script>
+  </body>
+</html>

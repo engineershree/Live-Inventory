@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradePro - Stock Trading Platform</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel with Branding -->
+        <div class="left-panel">
+            <div class="logo">
+                <h1>InvenTrack - Smart Inventory &<span>Investment</span></h1>
+                <p>Your Professional Trading Platform</p>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <h3>Real-time Data</h3>
+                    <p>Live market quotes and advanced charts</p>
+                </div>
+                <div class="feature">
+                    <h3>Secure Trading</h3>
+                    <p>Bank-level security for all transactions</p>
+                </div>
+                <div class="feature">
+                    <h3>Multi-Platform</h3>
+                    <p>Access from any device, anywhere</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel with Forms -->
+        <div class="right-panel">
+            <!-- Signup Form (Initial View) -->
+            <div class="form-container" id="signup-form">
+                <h2>Create Your Account</h2>
+                
+                <form>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required placeholder="At least 8 characters">
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to Terms & Privacy Policy</label>
+                    </div>
+                    
+                    <button type="button" onclick="showRegistration()">Continue</button>
+                    
+                    <div class="login-link">
+                        Already have an account? <a href="#">Log in</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Registration Form (Hidden Initially) -->
+            <div class="form-container" id="registration-form" style="display:none;">
+                <h2>Complete Your Profile</h2>
+                
+                <form>
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Account Details</h3>
+                        <div class="form-group">
+                            <label for="accountType">Account Type</label>
+                            <select id="accountType" required>
+                                <option value="">Select</option>
+                                <option value="individual">Individual</option>
+                                <option value="joint">Joint</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="investmentGoal">Investment Goal</label>
+                            <select id="investmentGoal" required>
+                                <option value="">Select</option>
+                                <option value="growth">Growth</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="secondary" onclick="showSignup()">Back</button>
+                        <button type="submit">Complete Registration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRegistration() {
+            document.getElementById('signup-form').style.display = 'none';
+            document.getElementById('registration-form').style.display = 'block';
+        }
+        
+        function showSignup() {
+            document.getElementById('registration-form').style.display = 'none';
+            document.getElementById('signup-form').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
