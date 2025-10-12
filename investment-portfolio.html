@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="live.css" />
+    <link rel="stylesheet" href="investment-portfolio.css" />
+    <title>InvenTrack - Investment Portfolio</title>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="./logo.png" alt="InvenTrack Logo" />
+            <input
+                type="search"
+                name="search"
+                id="pnl-search"
+                placeholder="Search investments..."
+            />
+        </div>
+        <ul class="nav-links">
+            <li><a href="live.html">Dashboard</a></li>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="market-insights.html">Market Insights</a></li>
+            <li><a href="investment-portfolio.html" class="active">Investment Portfolio</a></li>
+            <li><a href="learning-center.html">Learning Center</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </header>
+
+    <main class="portfolio-page">
+        <div class="portfolio-header">
+            <h1>Investment Portfolio</h1>
+            <div class="header-actions">
+                <button class="action-btn">Add Investment</button>
+                <button class="action-btn">Generate Report</button>
+            </div>
+        </div>
+
+        <!-- Portfolio Summary -->
+        <section class="portfolio-summary">
+            <div class="summary-card">
+                <h3>Total Portfolio Value</h3>
+                <p class="value">$250,000</p>
+                <p class="trend up">+2.5% this month</p>
+            </div>
+            <div class="summary-card">
+                <h3>Total Return</h3>
+                <p class="value">$25,000</p>
+                <p class="trend up">+11.1% YTD</p>
+            </div>
+            <div class="summary-card">
+                <h3>Monthly Income</h3>
+                <p class="value">$1,250</p>
+                <p class="trend up">+5.2% from last month</p>
+            </div>
+            <div class="summary-card">
+                <h3>Risk Score</h3>
+                <p class="value">Moderate</p>
+                <p class="trend neutral">Balanced portfolio</p>
+            </div>
+        </section>
+
+        <!-- Asset Allocation -->
+        <section class="asset-allocation">
+            <h2>Asset Allocation</h2>
+            <div class="allocation-grid">
+                <div class="allocation-chart">
+                    <div class="chart-placeholder">
+                        <p>Asset allocation chart will be displayed here</p>
+                    </div>
+                </div>
+                <div class="allocation-details">
+                    <div class="allocation-item">
+                        <span class="asset-type">Stocks</span>
+                        <div class="allocation-bar">
+                            <div class="allocation-fill" style="width: 60%"></div>
+                        </div>
+                        <span class="percentage">60%</span>
+                    </div>
+                    <div class="allocation-item">
+                        <span class="asset-type">Bonds</span>
+                        <div class="allocation-bar">
+                            <div class="allocation-fill" style="width: 30%"></div>
+                        </div>
+                        <span class="percentage">30%</span>
+                    </div>
+                    <div class="allocation-item">
+                        <span class="asset-type">Cash</span>
+                        <div class="allocation-bar">
+                            <div class="allocation-fill" style="width: 10%"></div>
+                        </div>
+                        <span class="percentage">10%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investment Holdings -->
+        <section class="investment-holdings">
+            <h2>Investment Holdings</h2>
+            <div class="holdings-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Investment</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Avg. Cost</th>
+                            <th>Current Value</th>
+                            <th>Return</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="investment-name">
+                                    <strong>AAPL</strong>
+                                    <span>Apple Inc.</span>
+                                </div>
+                            </td>
+                            <td>Stock</td>
+                            <td>100</td>
+                            <td>$150.00</td>
+                            <td>$175.00</td>
+                            <td class="trend up">+16.7%</td>
+                            <td>
+                                <button class="table-btn">Trade</button>
+                                <button class="table-btn">Details</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="investment-name">
+                                    <strong>VTI</strong>
+                                    <span>Vanguard Total Stock Market ETF</span>
+                                </div>
+                            </td>
+                            <td>ETF</td>
+                            <td>50</td>
+                            <td>$200.00</td>
+                            <td>$210.00</td>
+                            <td class="trend up">+5.0%</td>
+                            <td>
+                                <button class="table-btn">Trade</button>
+                                <button class="table-btn">Details</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="investment-name">
+                                    <strong>BND</strong>
+                                    <span>Vanguard Total Bond Market ETF</span>
+                                </div>
+                            </td>
+                            <td>ETF</td>
+                            <td>75</td>
+                            <td>$80.00</td>
+                            <td>$78.50</td>
+                            <td class="trend down">-1.9%</td>
+                            <td>
+                                <button class="table-btn">Trade</button>
+                                <button class="table-btn">Details</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Performance History -->
+        <section class="performance-history">
+            <h2>Performance History</h2>
+            <div class="performance-grid">
+                <div class="performance-card">
+                    <h3>Portfolio Growth</h3>
+                    <div class="chart-placeholder">
+                        <p>Portfolio growth chart will be displayed here</p>
+                    </div>
+                </div>
+                <div class="performance-card">
+                    <h3>Monthly Returns</h3>
+                    <div class="returns-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Return</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>March 2024</td>
+                                    <td class="trend up">+2.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>February 2024</td>
+                                    <td class="trend up">+1.8%</td>
+                                </tr>
+                                <tr>
+                                    <td>January 2024</td>
+                                    <td class="trend down">-0.5%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html> 

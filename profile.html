@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="live.css" />
+  <link rel="stylesheet" href="profile.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" crossorigin="anonymous" />
+  <title>InvenTrack - Profile</title>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="./logo.png" alt="InvenTrack Logo" />
+      <input type="search" name="search" id="pnl-search" placeholder="Search..." />
+    </div>
+    <ul class="nav-links">
+      <li><a href="live.html">Dashboard</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="market-insights.html">Market Insights</a></li>
+      <li><a href="investment-portfolio.html">Investment Portfolio</a></li>
+      <li><a href="learning-center.html">Learning Center</a></li>
+      <li><a href="profile.html" class="active">Profile</a></li>
+    </ul>
+  </header>
+
+  <main class="profile-page">
+    <!-- Breadcrumb and Actions -->
+    <div class="profile-breadcrumb">
+      <div class="breadcrumb-title">
+        <span class="breadcrumb">Dashboard / Profile</span>
+        <h1>Profile</h1>
+      </div>
+      <div class="profile-actions">
+        <button class="action-btn"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+        <button class="action-btn"><i class="fa-solid fa-key"></i> Change Password</button>
+      </div>
+    </div>
+
+    <!-- Profile Overview Card -->
+    <section class="profile-overview">
+      <div class="profile-left">
+        <div class="avatar-wrapper">
+          <img src="./images/avatar.png" alt="User Avatar" class="avatar" />
+        </div>
+        <div class="basic-info">
+          <h2>Saksham Bhore</h2>
+          <p class="role">Inventory Manager</p>
+          <div class="contact-info">
+            <span><i class="fa-solid fa-location-dot"></i> New York, USA</span>
+            <span><i class="fa-solid fa-envelope"></i> sakshambhore8902@email.com</span>
+            <span><i class="fa-solid fa-phone"></i> +91 9511785344</span>
+          </div>
+          <div class="social-icons">
+            <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="profile-right">
+        <div class="stat">
+          <span class="stat-label">Total Projects</span>
+          <span class="stat-value">12</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Last Login</span>
+          <span class="stat-value">2024-06-10</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Joined</span>
+          <span class="stat-value">2022-01-15</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Activity Level</span>
+          <span class="activity-bar"><span class="activity-fill" style="width: 80%"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Details (Simple Stacked Sections) -->
+    <section class="profile-details-simple">
+      <div class="profile-section">
+        <h3>Personal Info</h3>
+        <div class="info-grid">
+          <div><strong>Full Name:</strong> Saksham Bhore</div>
+          <div><strong>Username:</strong> Saksham</div>
+          <div><strong>Date of Birth:</strong> 2002-09-08</div>
+          <div><strong>Gender:</strong> Male</div>
+          <div><strong>Bio:</strong> Passionate about inventory management and process optimization.</div>
+          <div><strong>Address:</strong> Kundal Road, Ambedkar Nagar, Vita</div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <h3>Account Settings</h3>
+        <div class="info-grid">
+          <div><strong>Email:</strong> <input type="email" value="sakshambhore8902@gmail.com" /></div>
+          <div><strong>Mobile Number:</strong> <input type="tel" value="+91 9511785344" /></div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <h3>Activity Log</h3>
+        <ul class="activity-log">
+          <li><span>2024-06-10 09:15</span> - Added Item #102</li>
+          <li><span>2024-06-09 16:42</span> - Edited Profile</li>
+          <li><span>2024-06-08 11:30</span> - Changed Password</li>
+          <li><span>2024-06-07 14:05</span> - Logged In</li>
+        </ul>
+      </div>
+      <div class="profile-section">
+        <h3>Security</h3>
+        <form class="security-form">
+          <div>
+            <label for="current-password">Current Password</label>
+            <input type="password" id="current-password" />
+          </div>
+          <div>
+            <label for="new-password">New Password</label>
+            <input type="password" id="new-password" />
+          </div>
+          <div>
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" />
+          </div>
+          <div class="last-change">Last Password Change: 2024-06-08</div>
+          <button type="submit" class="action-btn">Change Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html> 
